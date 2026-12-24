@@ -1,5 +1,13 @@
-# Node.js dependencies
+# Dependencies and local caches
 node_modules/
+.npm/
+.cache/
+.eslintcache
+
+# Build and test output
+dist/
+coverage/
+.nyc_output/
 
 # Docker database volumes
 /redis-data/
@@ -9,17 +17,32 @@ node_modules/
 dump.rdb
 appendonly.aof
 appendonlydir/
+.rediscli_history
+.node_repl_history
 
 # Local environment variables
 .env
 .env.*
 !.env.example
+!.env.*.example
+!.env.sample
+!.env.template
 
-# Logs and editor files
+# Logs and Node.js diagnostic files
+logs/
 *.log
+npm-debug.log*
+report.*.*.*.*.json
+*.heapsnapshot
+*.cpuprofile
+
+# Editors
 .vscode/
 .idea/
+*.swp
+*.swo
 
 # OS files
 .DS_Store
 Thumbs.db
+Desktop.ini
