@@ -1,0 +1,20 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis-learning
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./redis-data:/data
+
+  mongo:
+    image: mongo:7
+    container_name: mongo-for-redis
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: redis_learning
+      MONGO_INITDB_ROOT_PASSWORD: learning123
+    volumes:
+      - ./mongo-data:/data/db

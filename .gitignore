@@ -1,0 +1,25 @@
+# Node.js dependencies
+node_modules/
+
+# Docker database volumes
+/redis-data/
+/mongo-data/
+
+# Redis persistence
+dump.rdb
+appendonly.aof
+appendonlydir/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Logs and editor files
+*.log
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
