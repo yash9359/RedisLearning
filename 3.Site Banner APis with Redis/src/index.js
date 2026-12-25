@@ -35,8 +35,7 @@ app.delete("/banner", async (req, res) => {
 app.get("/banner/exists", async (req, res) => {
     const exists = await redis.exists(BANNER_KEY);
 
-    res.json({ exists: Boolean(exists) });
-
+    res.json({ exists: Boolean(exists),data:exists });
 
 })
 
