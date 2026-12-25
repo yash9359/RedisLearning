@@ -13,7 +13,7 @@ app.get("/redis",async(req,res)=>{
 
 
 app.get("/mongo",async(req,res)=>{
-    const url  = process.env.MONGO_URL || "mongodb://localhost:27017/ mongo-for-redis";
+    const url  = process.env.MONGO_URL || "mongodb://localhost:27017/mongo-for-redis";
     
     if(mongoose.connection.readyState === 0){
         await mongoose.connect(url);
