@@ -8,7 +8,7 @@ const redis = new Redis(process.env.REDIS_URL || "redis://localhost:6379");
 
 app.get("/redis",async(req,res)=>{
     const reply  =  await redis.ping();
-    res.json({redis:reply});
+    res.status(200).json({redis:reply});
 })
 
 
@@ -19,7 +19,7 @@ app.get("/mongo",async(req,res)=>{
         await mongoose.connect(url);
     }
 
-    res.json({mongo:"connected",database:mongoose.connection.db.databaseName})
+    res.status(200).json({mongo:"connected",database:mongoose.connection.db.databaseName})
 })
 
 app.listen(3000,()=>{
