@@ -42,6 +42,7 @@ app.get("/user/:id/json", async (req, res) => {
 // 2.Production way of keeping the data
 // abhi tak hmm stringmai daata rakh rahe the lekin abb hm object hi store karnge naki string mai
 // usme hmm hashset kaa use karte hai naki set ka
+// /and retrive karne ke liye hgetall ka use karte hai and or bhi fn hote hai jese hget,hmset,hdel,hexists etc
 app.post("/user/:id/hash",async(req,res)=>{
 
     await redis.hset(makeKey(req.params.id),req.body);
