@@ -15,26 +15,26 @@ const makeKey = (data) => {
 
 // 1. basic  way user ka data rakhne kaa but ye production mai nahi use hota
 
-// app.post("/user/:id/json", async (req, res) => {
+app.post("/user/:id/json", async (req, res) => {
 
-//     await redis.set(makeKey(req.params.id), JSON.stringify(req.body));
+    await redis.set(makeKey(req.params.id), JSON.stringify(req.body));
 
-//     res.status(201).json({
-//         savedAs: "json",
-//     })
+    res.status(201).json({
+        savedAs: "json",
+    })
 
-// });
-// app.get("/user/:id/json", async (req, res) => {
+});
+app.get("/user/:id/json", async (req, res) => {
 
-//     const raw = await redis.get(makeKey(req.params.id));
+    const raw = await redis.get(makeKey(req.params.id));
 
 
 
-//     res.json({
-//         user: raw ? JSON.parse(raw) : null
-//     })
+    res.json({
+        user: raw ? JSON.parse(raw) : null
+    })
 
-// })
+})
 
 
 // 2.Production way of keeping the data
@@ -49,6 +49,11 @@ app.post("/user/:id/hash",async(req,res)=>{
 })
 
 // yaha data retreive karne ke liye get nahi hgetall ka use hota hai
-app.get("user/:id/hash",async(req,res)=>{
-    const user = redis.hgetall(makeKey(req.params.id))
+app.get("/user/:id/hash",async(req,res)=>{
+    const user = redis.hgetall(makeKey(req.params.id));
+    res.json({user});
+})
+
+app.listen(3000,()=>{
+    console.log("server started at http://localhost:3000");
 })
