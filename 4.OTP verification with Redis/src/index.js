@@ -49,12 +49,19 @@ app.post("/otp/verify", async(req,res)=>{
 
 // otp ka ttl bhi nikalwao
 
-app.get("otp/:phone/ttl",async(req,res)=>{
+app.get("/otp/ttl/:phone",async(req,res)=>{
 
     const ttl =  await redis.ttl(otpKey(req.params.phone));
+    if(ttl === -2){
+        return res.status(400).json({
+            message:"OTP expired or not found"
+        });
+    }
+
+    res.status(200).json({ttl})
 
 })
 
 app.listen(3000,()=>{
-    console.log("server started at port 3000");
+    console.log("server started at http://localhost:3000");
 })
