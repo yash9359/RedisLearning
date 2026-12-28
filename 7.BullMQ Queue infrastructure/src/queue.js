@@ -1,7 +1,7 @@
 import {Queue} from "bullmq"
 
 
-export const connecion ={
+export const connection ={
     host:"localhost",
     port:6379,
 };
