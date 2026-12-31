@@ -1,8 +1,8 @@
 import Redis from "ioredis";
 
-const REDISURL = process.env.REDIS_URL||`redis://localhots:6379`
+const REDISURL = process.env.REDIS_URL||`redis://localhost:6379`
 
-const subscriber1  = new Redis(REDISURL);
+const subscriber  = new Redis(REDISURL);
 
 
 
@@ -18,9 +18,9 @@ subscriber.subscribe('notification',(err)=>{
 });
 
 
-subscriber1.on('message',(channel,message)=>{
+subscriber.on('message',(channel,message)=>{
 
-    console.log("Received on", channel,":",JSON.parse(message));
+    console.log("Received on", channel,":",JSON.parse(message) );
     
 })
 

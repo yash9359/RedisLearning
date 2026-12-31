@@ -8,7 +8,8 @@ const publisher = new Redis(process.env.REDIS_URL||`redis://localhost:6379`);
 
 
 
-app.post('/notify',(req,res)=>{  
+
+app.post('/notify', async (req,res)=>{  
     const payload = {
         title: req.body.title || "Default Title",
         createdAt: new Date().toISOString(),
